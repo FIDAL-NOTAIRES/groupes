@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROUPES — bibliothèque commune</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #0F2238; background: #fff; margin: 0; padding: 32px 16px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { color: #33838B; font-size: 22px; margin: 0 0 8px; }
+  code { background: #F1F4F7; padding: 1px 5px; border-radius: 4px; }
+  #v { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GROUPES — bibliothèque commune des outils FIDAL Notaires</h1>
+  <p>Moteur de regroupement des parcelles en unités foncières, partagé par FUSION, MARTEAU et VITIS. Ce n'est pas une application : chaque outil charge <code>groupes.js</code> au démarrage.</p>
+  <p>Version en ligne : <span id="v">…</span></p>
+  <p>Règles reprises de FUSION : contiguïté sur la géométrie cadastrale seule ; un simple coin ne vaut pas contiguïté (limite commune d'au moins 1 m) ; contours décalés de moins de 0,5 m rapprochés ; une voie sépare deux unités foncières. Quand un dossier FUSION existe, ses groupes l'emportent toujours.</p>
+</main>
+<script src="groupes.js"></script>
+<script>document.getElementById('v').textContent = window.FidalGroupes ? window.FidalGroupes.VERSION : 'illisible';</script>
+</body>
+</html>
