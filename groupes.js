@@ -36,11 +36,20 @@
  *   → { version, groupes: [{ numero, refs: [...] }], sansGeometrie: [...] }
  *   Les parcelles sans contour ne sont jamais perdues : chacune forme un
  *   groupe à elle seule, en fin de numérotation, et figure dans sansGeometrie.
+
+ *
+ * 1.1 (08/12/2026) — AUCUNE RÈGLE CHANGÉE. Le calcul de contiguïté est exposé
+ *   pour FUSION, qui garde sa propre numérotation et ses gestes (scission,
+ *   rapprochements) mais ne calcule plus la contiguïté lui-même :
+ *   FidalGroupes.adjacence(P, minCommun, tolerance)
+ *     P : [{ i, anneaux: [[[x, y], …], …], bbox: { x1, y1, x2, y2 } }]
+ *         (coordonnées déjà projetées en mètres, i = rang dans P)
+ *   → tableau de Set : adjacence[i] = rangs des parcelles contiguës à i.
  */
 (function (racine) {
   'use strict';
 
-  var VERSION = '1.0 (08/12/2026, règles FUSION)';
+  var VERSION = '1.1 (08/12/2026, règles FUSION)';
   var DEFAUTS = { minCommun: 1, tolerance: 0.5, premier: 1 };
   var R_TERRE = 6378137;
 
@@ -305,5 +314,11 @@
     };
   }
 
-  racine.FidalGroupes = { VERSION: VERSION, regrouper: regrouper };
+  racine.FidalGroupes = {
+    VERSION: VERSION,
+    regrouper: regrouper,
+    adjacence: function (P, minCommun, tolerance) {
+      return adjacence(P, Number(minCommun) || 0, tolerance == null ? DEFAUTS.tolerance : Number(tolerance) || 0);
+    }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
